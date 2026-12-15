@@ -1,0 +1,23 @@
+# Зависимости и сборка
+node_modules/
+dist/
+
+# Секреты
+.env
+.env.*
+!.env.example
+
+# Python (если появятся скрипты)
+venv/
+__pycache__/
+
+# Vercel
+.vercel/
+
+# Папки IDE и ОС
+.idea/
+.vscode/
+.cursor/
+*.swp
+.DS_Store
+Thumbs.db

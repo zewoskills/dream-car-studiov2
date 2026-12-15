@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="ZDW Tuning — 3D-ателье тюнинга Audi R8 V10 с ИИ-стилистом: покраска, диски, тонировка, подсветка и ракурсы.">
+  <title>ZDW Tuning · Beyond Stock — 3D Тюнинг-ателье</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <!-- 0. Вступительная анимация логотипа при входе на сайт -->
+  <div id="splash-intro" class="splash-intro" aria-hidden="true">
+    <div class="splash-glow"></div>
+    <div class="splash-core">
+      <div class="splash-ring-wrap">
+        <div class="splash-ring"></div>
+        <img src="/images/zdw-logo.png" alt="ZDW Tuning" class="splash-logo">
+      </div>
+      <h1 class="splash-title">ZDW <span>TUNING</span></h1>
+      <p class="splash-sub">BEYOND STOCK</p>
+      <div class="splash-bar"><span></span></div>
+    </div>
+  </div>
+  <!-- 1. Главная страница (Landing Page) -->
+  <section id="landing-screen" class="landing-screen" aria-label="ZDW Tuning Главная">
+    <div class="landing-bg" aria-hidden="true"></div>
+    <div class="landing-vignette" aria-hidden="true"></div>
+
+    <header class="landing-header">
+      <a href="#home" class="landing-brand" data-nav="home">
+        <img src="/images/zdw-logo.png" alt="ZDW Tuning логотип" class="zdw-logo">
+        <span class="zdw-wordmark">ZDW Tuning</span>
+      </a>
+
+      <nav class="landing-nav" aria-label="Основная навигация">
+        <a href="#home" class="nav-link active" data-nav="home">Главная</a>
+        <a href="#about" class="nav-link" data-nav="about">О нас</a>
+        <a href="#fleet" class="nav-link" data-nav="fleet">Автопарк</a>
+        <a href="#contacts" class="nav-link" data-nav="contacts">Контакты</a>
+      </nav>
+    </header>
+
+    <div class="landing-center">
+      <p class="landing-kicker">BEYOND STOCK · 2026</p>
+      <h2 class="landing-title">Создай свой идеальный стиль в 3D</h2>
+      <p class="landing-sub">Экспериментируй с цветом, покрытием, дисками и деталями перед реальным тюнингом</p>
+      <button id="btn-start-tuning" class="cta-btn" type="button">НАЧАТЬ ТЮНИНГ</button>
+    </div>
+  </section>
+
+  <!-- 2. Экран выбора автомобиля (Автопарк) -->
+  <section id="garage-screen" class="garage-screen" hidden aria-label="Выбор автомобиля">
+    <div class="garage-inner">
+      <header class="garage-header">
+        <div class="garage-title-wrap">
+          <img src="/images/zdw-logo.png" alt="ZDW Tuning" class="zdw-logo-sm">
+          <div>
+            <p class="garage-kicker">АВТОПАРК ZDW TUNING</p>
+            <h2>Выберите автомобиль для тюнинга</h2>
+          </div>
+        </div>
+        <button id="btn-garage-home" class="back-pill" type="button">← На главную</button>
+      </header>
+
+      <div class="car-grid">
+        <article id="card-audi-r8" class="car-card active" tabindex="0">
+          <div class="car-thumb-wrap">
+            <img src="/images/audi-r8-preview.jpg" alt="Audi R8 V10" class="car-thumb">
+            <span class="car-badge">Доступен в 3D</span>
+          </div>
+          <div class="car-card-body">
+            <h3>Audi R8 V10</h3>
+            <p class="car-specs">5.2 FSI · 620 л.с. · Полный привод</p>
+            <button id="btn-select-r8" class="select-btn" type="button">Выбрать</button>
+          </div>
+        </article>
+
+        <article class="car-card soon" aria-disabled="true">
+          <div class="car-thumb-wrap soon-placeholder">
+            <span class="soon-tag">Скоро</span>
+          </div>
+          <div class="car-card-body">
+            <h3>Новые модели</h3>
+            <p class="car-specs">Пополнение автопарка в следующих обновлениях</p>
+            <button class="select-btn disabled" type="button" disabled>Скоро</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Модальное окно для разделов «О нас» и «Контакты» -->
+  <div id="info-modal" class="info-modal" hidden role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="info-modal-card">
+      <div class="info-modal-head">
+        <h3 id="info-modal-title"></h3>
+        <button id="info-modal-close" class="close-btn" type="button" aria-label="Закрыть">✕</button>
+      </div>
+      <p id="info-modal-body" class="info-modal-body"></p>
+    </div>
+  </div>
+
+  <!-- 3. 3D-интерфейс тюнинга -->
+  <div class="app-shell">
+    <section id="stage" aria-label="3D-шоурум Audi R8">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <div class="stage-grid" aria-hidden="true"></div>
+      <canvas id="cv" aria-label="3D-модель автомобиля Audi R8"></canvas>
+
+      <!-- Верхний HUD -->
+      <header class="hud-top">
+        <div class="hud-left">
+          <button id="btn-studio-back" class="back-pill" type="button" title="Вернуться к выбору авто">← Назад</button>
+          <div class="brand">
+            <img src="/images/zdw-logo.png" alt="ZDW Tuning" class="zdw-logo-sm">
+            <div class="brand-text">
+              <h1>ZDW Tuning</h1>
+              <p>Audi R8 V10 · 3D Ателье</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="summary" class="summary" aria-label="Текущая конфигурация"></div>
+
+        <div class="hud-actions">
+          <div class="env-switch" role="group" aria-label="Атмосфера">
+            <button class="env-btn on" data-env="studio" type="button">Студия</button>
+            <button class="env-btn" data-env="winter" type="button">Зима</button>
+            <button class="env-btn" data-env="autumn" type="button">Осень</button>
+          </div>
+          <button class="icon-btn" id="btn-replay-intro" type="button" title="Повторить дрифт-выезд">↻ Повтор</button>
+          <button class="icon-btn" id="btn-sound" type="button" title="Звук двигателя" aria-pressed="true">
+            <span class="dot-ind on" aria-hidden="true"></span>Звук
+          </button>
+          <button class="icon-btn" id="btn-lights" type="button" title="Фары и огни" aria-pressed="true">
+            <span class="dot-ind on" aria-hidden="true"></span>Фары
+          </button>
+          <button class="icon-btn" id="btn-autorotate" type="button" title="Автовращение" aria-pressed="true">
+            <span class="dot-ind on" aria-hidden="true"></span>Автоповорот
+          </button>
+        </div>
+      </header>
+
+      <!-- Загрузчик модели -->
+      <div id="loader">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Загрузка 3D-модели Audi R8…</span>
+      </div>
+
+      <!-- Нижняя панель ракурсов камеры -->
+      <div class="hud-bottom">
+        <div class="camera-bar" role="toolbar" aria-label="Ракурсы камеры">
+          <button class="cam-btn on" data-cam="hero" type="button">3/4 Шоурум</button>
+          <button class="cam-btn" data-cam="front" type="button">Спереди</button>
+          <button class="cam-btn" data-cam="side" type="button">Профиль</button>
+          <button class="cam-btn" data-cam="rear" type="button">Сзади</button>
+          <button class="cam-btn" data-cam="wheel" type="button">Диски</button>
+          <button class="cam-btn" data-cam="top" type="button">Сверху</button>
+        </div>
+        <div id="hint">Тяни: вращать · Колёсико / щипок: зум</div>
+      </div>
+
+      <!-- Тахометр Audi R8 V10, коробка передач (P/N/D), запуск и педаль газа -->
+      <div id="cockpit-dock" class="cockpit-dock">
+        <div id="rpm-gauge" class="rpm-gauge" aria-label="Тахометр Audi R8 V10">
+          <img src="/images/r8-tach-dial.png" alt="Audi R8 Тахометр" class="tach-bg">
+          <div id="tach-needle" class="tach-needle" aria-hidden="true"></div>
+          <div class="tach-center">
+            <span id="tach-speed" class="tach-speed">0</span>
+            <span class="tach-unit">КМ/Ч</span>
+            <span id="tach-gear" class="tach-gear">P</span>
+          </div>
+        </div>
+
+        <div class="cockpit-controls">
+          <div id="gearbox" class="gearbox is-locked" role="slider" aria-label="Селектор передач" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="P">
+            <div class="gear-track" aria-hidden="true"></div>
+            <div id="gear-knob" class="gear-knob" aria-hidden="true">
+              <span class="gear-knob-grip"></span>
+            </div>
+            <div class="gear-slots">
+              <div class="gear-slot on" data-gear="P"><span>P</span></div>
+              <div class="gear-divider" aria-hidden="true"></div>
+              <div class="gear-slot" data-gear="N"><span>N</span></div>
+              <div class="gear-divider" aria-hidden="true"></div>
+              <div class="gear-slot" data-gear="D"><span>D</span></div>
+            </div>
+          </div>
+
+          <button id="btn-engine-start" class="engine-btn" type="button" aria-label="Запуск двигателя">
+            <span class="engine-ring" aria-hidden="true"></span>
+            <span class="engine-core">
+              <span class="engine-label-top">ENGINE</span>
+              <span class="engine-label-main">START<br>STOP</span>
+            </span>
+          </button>
+
+          <div id="gas-pedal-wrap" class="gas-pedal-wrap" hidden>
+            <span class="gas-label">ГАЗ</span>
+            <button id="btn-gas-pedal" class="gas-pedal" type="button" aria-label="Педаль газа">
+              <span class="pedal-plate">
+                <span class="pedal-grip"></span>
+                <span class="pedal-grip"></span>
+                <span class="pedal-grip"></span>
+                <span class="pedal-grip"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Плавающий виджет ИИ-стилиста -->
+      <div class="ai-dock">
+        <button id="ai-toggle" class="ai-fab" type="button" aria-expanded="false" aria-controls="chat">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>ИИ-стилист</span>
+        </button>
+
+        <section id="chat" class="chat-drawer" hidden aria-label="Чат с ИИ-стилистом">
+          <div class="chat-head">
+            <div class="chat-title">
+              <span class="status-dot" aria-hidden="true"></span>
+              <h2>ИИ-стилист</h2>
+            </div>
+            <button id="ai-close" class="close-btn" type="button" aria-label="Свернуть чат">✕</button>
+          </div>
+          <div id="messages" aria-live="polite"></div>
+          <div id="quick" class="quick-row"></div>
+          <div class="send-row">
+            <input id="chat-input" maxlength="600" placeholder="Опиши стиль (напр.: дерзкий трек-лук)" aria-label="Сообщение стилисту">
+            <button class="btn on" id="send" type="button">→</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Правая панель конфигуратора -->
+    <aside id="panel" aria-label="Конфигуратор">
+      <div class="panel-head">
+        <div>
+          <h2>Конфигуратор</h2>
+          <p class="muted">Изменения применяются в реальном времени</p>
+        </div>
+        <span class="model-pill">V10 5.2</span>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Разделы тюнинга">
+        <button class="tab on" role="tab" aria-selected="true" data-tab="presets" type="button">Стили</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="body" type="button">Кузов</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="wheels" type="button">Колёса</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="extras" type="button">Опции</button>
+      </nav>
+
+      <div id="panel-content" class="panel-content"></div>
+
+      <div id="panel-footer" class="panel-footer"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "dream-car-studio",
+  "version": "1.0.0",
+  "description": "Студия авто мечты: 3D-конфигуратор Audi R8 с ИИ-стилистом",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}
