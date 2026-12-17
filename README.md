@@ -119,4 +119,4 @@
 
 ## Автор
 
-Ibrahim Baydemir, учебный проект «Vibe Coding Sprint».
+Ibrahim Baydemir, учебный проект «Product start».
