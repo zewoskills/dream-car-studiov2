@@ -11,7 +11,7 @@
 
 ## Стек технологий
 
-- **Frontend:** HTML5, CSS3 (Glassmorphism, CSS-переменные и анимации), JavaScript (ES Modules)
+- **Frontend:** HTML, CSS, JavaScript
 - **3D-графика и визуализация:** [Three.js](https://threejs.org/) (`WebGL`, `OrbitControls`, `GLTFLoader`, процедурные `CanvasTexture`, системы частиц для дыма, снега, листьев и выхлопа)
 - **Звуковой движок:** Web Audio API (`AudioContext`, `AnalyserNode` для синхронизации тахометра со звуком, процедурный синтез отстрелов выхлопа)
 - **Сборщик и среда разработки:** Vite (`v5`), Node.js
